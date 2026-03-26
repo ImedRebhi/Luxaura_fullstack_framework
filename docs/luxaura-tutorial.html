@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxaura Tutorial</title>
+  <meta name="description" content="Complete Luxaura tutorial covering .lux frontend and backend code, vault actions, CLI commands, features, responsive layouts, and how Luxaura compares to other frameworks.">
+  <meta name="keywords" content="Luxaura, .lux, full-stack framework, frontend framework, backend framework, responsive framework, Luxaura tutorial, vault actions, Luxaura commands, web framework">
+  <style>
+    :root {
+      --bg: #f6f2ff;
+      --surface: #ffffff;
+      --surface-2: #f2ebff;
+      --text: #111827;
+      --muted: #5b6477;
+      --primary: #6123ff;
+      --primary-dark: #3d14b8;
+      --accent: #ffbf2c;
+      --border: rgba(93, 58, 201, 0.14);
+      --shadow: 0 22px 60px rgba(57, 23, 143, 0.12);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(97, 35, 255, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(255, 191, 44, 0.16), transparent 24%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+    code, pre { font-family: Consolas, "Cascadia Code", monospace; }
+
+    .page {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    .hero {
+      padding: 56px 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #3913a7 0%, #6720ff 55%, #4f18d1 100%);
+      color: #fff;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      margin-top: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .hero-card p,
+    .hero-card li {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1533;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .toc,
+    .section-card,
+    .feature-grid article,
+    .command-grid article,
+    .compare-grid article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc {
+      margin-top: 22px;
+      padding: 20px 22px;
+    }
+
+    .toc ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    section {
+      padding-top: 28px;
+    }
+
+    .section-card {
+      padding: 28px;
+    }
+
+    .section-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .two-col,
+    .feature-grid,
+    .command-grid,
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-grid article,
+    .command-grid article,
+    .compare-grid article {
+      padding: 22px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    pre {
+      margin: 0;
+      background: #111827;
+      color: #eef2ff;
+      border-radius: 18px;
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .footer {
+      padding-top: 28px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .section-card,
+      .feature-grid article,
+      .command-grid article,
+      .compare-grid article,
+      .toc {
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .page {
+        padding: 0 16px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero" id="top">
+      <div class="hero-card">
+        <span class="eyebrow">Luxaura Tutorial</span>
+        <h1>Build full-stack apps with <code>.lux</code> files</h1>
+        <p>Luxaura is an intent-driven web framework that lets you define frontend UI, backend vault actions, styling, reactivity, and layout using a compact authoring model.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#getting-started">Start learning</a>
+          <a class="btn btn-secondary" href="#commands">View commands</a>
+        </div>
+      </div>
+      <div class="toc">
+        <h2>What this tutorial covers</h2>
+        <ul>
+          <li>How Luxaura works</li>
+          <li>Frontend structure with <code>canvas</code>, <code>signal</code>, and <code>paint</code></li>
+          <li>Backend logic with <code>vault</code></li>
+          <li>CLI commands and workflow</li>
+          <li>Core features and responsive behavior</li>
+          <li>Why someone might choose Luxaura over other frameworks</li>
+        </ul>
+      </div>
+    </header>
+
+    <section id="getting-started">
+      <div class="section-card section-stack">
+        <h2>1. Getting Started</h2>
+        <p>Install Luxaura globally, create a project, and start the development server.</p>
+        <pre><code>npm install -g luxaura
+luxaura release my-app
+cd my-app
+luxaura ignite</code></pre>
+        <p>Luxaura projects usually use:</p>
+        <div class="two-col">
+          <article>
+            <h3>Project folders</h3>
+            <ul class="list">
+              <li><code>scenes/</code> for entry pages</li>
+              <li><code>craft/</code> for reusable components</li>
+              <li><code>services/</code> for server-side helpers</li>
+              <li><code>media/</code> for images and assets</li>
+              <li><code>depot/public</code> and <code>depot/vault</code> for build output</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Main Luxaura blocks</h3>
+            <ul class="list">
+              <li><code>receive</code>: external inputs</li>
+              <li><code>signal</code>: reactive state</li>
+              <li><code>vault</code>: backend-only actions</li>
+              <li><code>paint</code>: styling</li>
+              <li><code>canvas</code>: UI tree</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="frontend">
+      <div class="section-card section-stack">
+        <h2>2. Frontend with <code>.lux</code></h2>
+        <p>Luxaura frontend code is written with a canvas tree and reactive state.</p>
+        <pre><code>receive
+    title: String = "My Product"
+
+signal
+    count: 0
+    tab: "overview"
+
+paint
+    self
+        breathe: 8
+    Headline
+        size: titan
+        weight: heavy
+    Trigger
+        curve: pill
+        glow: soft
+
+canvas
+    Scene
+        Stack
+            Headline "&lt;&lt;title&gt;&gt;"
+            Body "Clicked &lt;&lt;count&gt;&gt; times"
+            Strip
+                Trigger "Increase"
+                    when click:
+                        count = count + 1
+                Trigger "Overview"
+                    when click:
+                        tab = "overview"
+                Trigger "Details"
+                    when click:
+                        tab = "details"
+            if tab == "overview":
+                Body "Overview content"
+            else:
+                Body "Details content"</code></pre>
+        <div class="two-col">
+          <article>
+            <h3>Useful frontend nodes</h3>
+            <ul class="list">
+              <li><code>Scene</code>, <code>Stack</code>, <code>Strip</code>, <code>Mosaic</code></li>
+              <li><code>Ribbon</code> for responsive navigation</li>
+              <li><code>Plate</code> for cards</li>
+              <li><code>Headline</code>, <code>Body</code>, <code>Mark</code></li>
+              <li><code>Picture</code>, <code>Field</code>, <code>Trigger</code>, <code>Toggle</code></li>
+            </ul>
+          </article>
+          <article>
+            <h3>Responsive behavior</h3>
+            <ul class="list">
+              <li><code>Mosaic</code> auto-fits cards into responsive columns</li>
+              <li><code>Strip</code> wraps and collapses better on small screens</li>
+              <li><code>Ribbon</code> can collapse to a hamburger menu on phones</li>
+              <li>Generated HTML ships static-first for faster rendering</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="backend">
+      <div class="section-card section-stack">
+        <h2>3. Backend with <code>vault</code></h2>
+        <p>Vault actions run on the server. They are compiled into backend code and are not shipped to the browser.</p>
+        <pre><code>signal
+    status: "Ready"
+    name: ""
+    email: ""
+    message: ""
+
+vault
+    action sendContact(name, email, message):
+        if (!name || !email || !message) {
+            return "Please complete every field."
+        }
+        return `Saved message from ${name}`
+
+canvas
+    Scene
+        Stack
+            Field placeholder:"Your Name" bind:"name"
+            Field placeholder:"Your Email" kind:"email" bind:"email"
+            Field placeholder:"Your Message" kind:"textarea" bind:"message"
+            Trigger "Send"
+                when click:
+                    status = await vault.sendContact(name, email, message)
+            Body "&lt;&lt;status&gt;&gt;"</code></pre>
+        <p>Use <code>vault</code> whenever you need database access, secure logic, private tokens, or server-side validation.</p>
+      </div>
+    </section>
+
+    <section id="commands">
+      <div class="section-card section-stack">
+        <h2>4. Luxaura Commands</h2>
+        <div class="command-grid">
+          <article><h3><code>luxaura release &lt;name&gt;</code></h3><p>Create a new Luxaura project.</p></article>
+          <article><h3><code>luxaura ignite</code></h3><p>Start the dev server with live reload.</p></article>
+          <article><h3><code>luxaura forge</code></h3><p>Build the app into static public output and vault output.</p></article>
+          <article><h3><code>luxaura benchmark</code></h3><p>Measure parser, compiler, and forge performance.</p></article>
+          <article><h3><code>luxaura component &lt;name&gt;</code></h3><p>Scaffold a new reusable craft component.</p></article>
+          <article><h3><code>luxaura service &lt;name&gt;</code></h3><p>Create a server-side service file.</p></article>
+          <article><h3><code>luxaura module &lt;name&gt;</code></h3><p>Create a shared module.</p></article>
+          <article><h3><code>luxaura polish</code></h3><p>Format all <code>.lux</code> files.</p></article>
+          <article><h3><code>luxaura shield</code></h3><p>Run security checks for risky patterns and vault leaks.</p></article>
+          <article><h3><code>luxaura help_me</code></h3><p>Open the built-in command guide.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-card section-stack">
+        <h2>5. Key Features</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Static-first output</h3>
+            <p>Luxaura generates meaningful HTML instead of waiting for a blank client-side shell to render everything.</p>
+          </article>
+          <article>
+            <h3>Full-stack authoring</h3>
+            <p>Frontend and backend stay close together conceptually, while vault code still stays server-only.</p>
+          </article>
+          <article>
+            <h3>Responsive defaults</h3>
+            <p>Core layout nodes ship with responsive behavior so apps do less repetitive CSS work.</p>
+          </article>
+          <article>
+            <h3>Compact mental model</h3>
+            <p>You work with a small set of blocks and nodes rather than many disconnected layers.</p>
+          </article>
+          <article>
+            <h3>CLI workflow</h3>
+            <p>Scaffold, run, build, benchmark, polish, and scan with a single toolchain.</p>
+          </article>
+          <article>
+            <h3>Security separation</h3>
+            <p>Vault logic helps prevent sensitive backend logic from leaking into browser bundles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="section-card section-stack">
+        <h2>6. Why people may prefer Luxaura</h2>
+        <div class="compare-grid">
+          <article>
+            <h3>Compared with heavy frontend-only frameworks</h3>
+            <p>Luxaura aims to reduce boilerplate, ship static-first output, and keep full-stack concerns in one workflow.</p>
+          </article>
+          <article>
+            <h3>Compared with plain templating</h3>
+            <p>Luxaura adds reactive signals, structured components, responsive primitives, and CLI tooling on top of templating-style simplicity.</p>
+          </article>
+          <article>
+            <h3>Compared with fragmented stacks</h3>
+            <p>It can be easier to reason about a feature when UI, state, style, and server actions all live in one intentional model.</p>
+          </article>
+        </div>
+        <p class="muted">No framework is objectively better for every project. Luxaura is strongest when you want full-stack simplicity, readable authoring, fast composition, and a static-first rendering model.</p>
+      </div>
+    </section>
+
+    <section id="seo">
+      <div class="section-card section-stack">
+        <h2>7. Search and Discoverability</h2>
+        <p>Luxaura is now easier to publish and search for using terms such as:</p>
+        <div class="pill-row">
+          <span class="pill">luxaura</span>
+          <span class="pill">web framework</span>
+          <span class="pill">full-stack framework</span>
+          <span class="pill">frontend framework</span>
+          <span class="pill">backend framework</span>
+          <span class="pill">responsive framework</span>
+          <span class="pill">lux files</span>
+          <span class="pill">nodejs framework</span>
+          <span class="pill">component framework</span>
+          <span class="pill">server rendered</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>Luxaura tutorial page for npm, docs, and project onboarding.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</body>
+</html>

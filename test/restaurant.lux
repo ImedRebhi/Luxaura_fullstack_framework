@@ -1,0 +1,89 @@
+# restaurant.lux – Luxaura Restaurant Homepage
+
+receive
+    name: String = "The Gourmet Kitchen"
+
+signal
+    reserved: false
+
+paint
+    self
+        fill: #0a0a0f
+        ink: #f5f5f5
+        breathe: 8
+        gap: 8
+
+    Headline
+        weight: heavy
+        size: titan
+
+    Body
+        size: large
+        ink: #ccc
+
+    Plate
+        fill: #1e1e2a
+        curve: round
+        breathe: 6
+        glow: soft
+
+    Trigger
+        curve: pill
+        fill: #ff8c42
+        ink: #fff
+        weight: strong
+        breathe: 4
+        glow: neon
+
+    Strip
+        gap: 6
+
+canvas
+    Scene
+        Stack
+            # Hero section
+            Stack
+                Headline "<<name>>"
+                Body "Authentic Italian cuisine • Fresh ingredients • Cozy atmosphere"
+                Strip
+                    Trigger "View Menu"
+                    Trigger "Book a Table"
+                        when click:
+                            flash.ok("Table reservation requested – we'll call you back in 10 minutes!")
+                            reserved = true
+
+            # Menu highlights
+            Plate
+                Stack
+                    Headline "Today's Specials"
+                    Strip
+                        Stack
+                            Picture src:"/images/pasta.jpg" alt:"Pasta"
+                            Headline "Truffle Pasta"
+                            Body "Handmade pasta with black truffle"
+                        Stack
+                            Picture src:"/images/pizza.jpg" alt:"Pizza"
+                            Headline "Margherita Pizza"
+                            Body "San Marzano tomatoes, fresh mozzarella, basil"
+                        Stack
+                            Picture src:"/images/tiramisu.jpg" alt:"Tiramisu"
+                            Headline "Tiramisu"
+                            Body "Classic Italian dessert with mascarpone"
+
+            # Opening hours + location
+            Strip
+                Plate
+                    Stack
+                        Headline "Opening Hours"
+                        Body "Monday – Friday: 12:00 – 23:00"
+                        Body "Saturday – Sunday: 11:00 – 23:00"
+                Plate
+                    Stack
+                        Headline "Location"
+                        Body "123 Pasta Lane, Florence"
+                        Body "?? +39 055 123 456"
+                        Body "?? hello@gourmetkitchen.it"
+
+            # Footer with reservation status
+            if reserved:
+                Body "? Thank you for booking! We look forward to seeing you."
